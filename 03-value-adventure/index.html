@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Value Adventure · Kritika Rani</title>
+<meta name="description" content="A game design case study exploring how children aged 8–12 can practise empathy through decisions, conversation and play.">
+<style>
+@font-face{font-family:Book;src:url(assets/Fraunces_400Regular.ttf)}
+@font-face{font-family:Book;src:url(assets/Fraunces_400Regular_Italic.ttf);font-style:italic}
+@font-face{font-family:Text;src:url(assets/Nunito_400Regular.ttf)}
+@font-face{font-family:Text;src:url(assets/Nunito_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;--ink:#202c4b;--sea:#096a73;--ivory:#fffaf0;--line:#293e582e;--rose:#b54131;background:var(--ivory);color:var(--ink);font:clamp(17px,1.32vw,21px)/1.54 Text,sans-serif}
+a,button{cursor:pointer;text-decoration:none;color:inherit}button{padding:0;background:none;border:none;font:inherit}
+:focus-visible{outline:3px solid #d76b27;outline-offset:4px}
+header,nav,.row,.controls,.pair,.meta{display:flex;align-items:center;gap:1.6em}header,.row{justify-content:space-between}
+header{position:sticky;top:0;z-index:5;background:var(--ivory);padding:0 5.8vw;height:68px;border-bottom:1px solid var(--line)}
+.logo{font:23px Book;letter-spacing:-1px}.logo i,em{color:var(--rose)}
+nav{font-size:15px;font-weight:bold;gap:2.2vw}nav a{padding:5px 0;border-bottom:2px solid transparent}nav a:hover,nav a.active{border-color:var(--rose)}
+h1,h2,h3,figure,p{margin:0}h1,h2,h3{font:1em/1.04 Book,serif;letter-spacing:-.05em}
+h1{font-size:clamp(62px,7.5vw,148px);letter-spacing:-.07em;line-height:.94;margin-left:-.035em}
+h1 em{display:block;color:#ae4033}
+h2{font-size:clamp(37px,4.25vw,84px);text-wrap:balance}
+h3{font-size:clamp(24px,2.25vw,42px);letter-spacing:-.035em}
+p{max-width:56ch;margin-top:1em}.label,small{display:block;font:bold 12px/1.4 Text;letter-spacing:.135em;text-transform:uppercase}
+.label{color:var(--sea);margin-bottom:1.6em}
+section,footer{padding:clamp(56px,6.6vw,145px) 6vw}
+.hero,.split,.stats,.grid{display:grid;align-items:center;gap:5vw;grid-template-columns:1fr 1fr}
+.hero{grid-template-columns:39fr 61fr;gap:4vw;background:linear-gradient(118deg,#fff5de 8%,#ffebd6 41%,#ece1fa 72%,#c8e5ed);padding:6.8vw 6vw;overflow:hidden}
+.hero p{max-width:34ch;margin:1.5em 0}
+.meta{font-size:15px;gap:.9em;font-weight:700;margin-top:1.4em}
+.meta span+span{border-left:1px solid #817680;padding-left:.9em}
+.play{display:inline-flex;align-items:center;gap:18px;background:var(--ink);border-radius:99px;color:white;padding:.85em 1.5em;font-size:16px;font-weight:bold;transition:transform .2s}
+.play:hover{transform:translateY(-3px)}.play svg{width:15px}
+.film{position:relative;min-width:0;margin-top:2em}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:1.6vw;background:#212d45;box-shadow:0 0 0 7px #fff9ed,0 20px 42px #6c416429}
+.film figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:14px;font-weight:bold}
+.star{position:absolute;width:9%;top:-16%;right:-5%;pointer-events:none;animation:float 5s ease-in-out infinite}
+.star.two{width:5%;top:80%;left:-6%;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-6px) rotate(8deg)}}
+.stats{grid-template-columns:repeat(3,1fr);gap:3vw;align-items:start;margin-top:4vw}
+.stats article{border-top:1px solid var(--line);padding-top:1.4em}
+.stats p,.note,figcaption,details{font-size:max(15px,.92em)}
+.stats small{margin-bottom:1.4em;color:var(--sea)}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1em 0;margin-top:2em}summary{cursor:pointer;font-weight:bold}details p{max-width:78ch}
+.lagoon{background:#d7eeed}.space{margin-top:3.5vw}
+img{display:block;width:100%}.pic{position:relative;display:block;width:100%;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.pic:after{position:absolute;right:10px;bottom:10px;background:var(--ink);color:white;content:'+';border-radius:50%;line-height:32px;width:32px;font-size:21px}
+.pic:hover:after{background:var(--sea)}
+.controls{flex-wrap:wrap;gap:10px;margin:1.5em 0}
+.controls button,.link{font:bold 15px Text;padding:9px 17px;border:1px solid #23345155;border-radius:40px}
+.controls button[aria-pressed=true],.controls button:hover,.link:hover{background:var(--ink);color:white}
+#roundText{min-height:7em}.turn{grid-template-columns:38fr 62fr;gap:4vw}
+.map{display:grid;grid-template-columns:repeat(5,1fr);padding:0;list-style:none;gap:1.4vw;margin:2em 0 0;counter-reset:stage}
+.map li{position:relative;border-top:2px solid #6a928f;padding-top:1em;font-size:16px;counter-increment:stage}
+.map li:before{content:counter(stage);display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--ink);color:white;margin-bottom:1em;font-weight:bold}
+.map b{display:block;font-size:19px;margin-bottom:6px}
+.map li:not(:last-child):after{content:'›';position:absolute;right:-2px;top:-.8em;font-size:24px;color:#345b61}
+#cast{grid-template-columns:53fr 47fr}.card{max-width:460px;justify-self:center;width:100%}.card img{aspect-ratio:586/654}
+#cast .controls button{border-radius:12px}
+#bio{min-height:5em}
+figcaption{margin-top:12px}.pair{flex-wrap:wrap;gap:14px}
+.lilac{background:#ece6f7}.grid{gap:2.6vw;align-items:start}.grid figure{min-width:0}
+.grid .pic{background:#fffaf0;aspect-ratio:1.9;display:grid;place-items:center}.grid .pic img{height:100%;object-fit:contain;position:absolute}
+.grid figcaption{max-width:46ch}
+#design .row{align-items:flex-start}#design .row h2{max-width:15ch}#design .row p{max-width:38ch;margin:0}
+footer{background:#232e4d;color:#fff8e8}footer em,footer .label{color:#ffcd89}footer .play{background:#ffcf8f;color:var(--ink);margin-top:1.6em}
+footer .row{margin-top:4em;padding-top:20px;border-top:1px solid #fff4;font-size:15px}
+dialog{border:none;padding:0;color:white;background:#121929fa;width:100%;height:100%;max-height:100dvh;max-width:100vw}dialog::backdrop{background:#151b2a}dialog .row{height:60px;padding:0 4vw}dialog div{display:flex;overflow:auto;height:calc(100% - 60px)}dialog img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;flex:none;margin:auto}dialog img.big{width:max(130vw,1080px);height:auto;cursor:zoom-out}body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+header{height:auto;padding:10px 5%;display:block;text-align:center}nav{font-size:13px;justify-content:space-between;margin-top:6px}html{scroll-padding-top:100px}
+.hero,.split,.grid,.stats{grid-template-columns:1fr!important;gap:30px}.hero{padding:48px 6vw 42px}h1{font-size:clamp(52px,14.6vw,92px)}.hero p{margin:1em 0}.hero .label{margin-bottom:18px}
+.meta{font-size:14px;margin-top:1em}.film{margin-top:10px}.film figcaption{font-size:12px;margin-top:16px}video{border-radius:14px;box-shadow:0 0 0 4px #fff9ed,0 10px 20px #6c416422}
+.stats,.space{margin-top:28px}.map{grid-template-columns:1fr;gap:0}.map li{padding:14px 0 14px 48px;border-top:1px solid var(--line)}.map li:before{position:absolute;left:0;top:16px}.map li:after{display:none}
+#bio,#roundText{min-height:0}.controls{gap:6px}.controls button,.link{padding:8px 11px;font-size:14px}#design .row{display:block}#design .row p{margin-top:18px}.card{max-width:380px}.pair{gap:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.star{animation:none}}
+.stage{position:relative}#watch{position:absolute;inset:0;width:100%;height:100%;border-radius:14px}#watch span{position:absolute;left:50%;transform:translateX(-50%);top:38%;white-space:nowrap;display:flex;align-items:center;gap:8px;background:#202c4bf5;color:white;border:1px solid #fff9;border-radius:50px;font:bold clamp(12px,1.08vw,20px) Text;padding:.53em 1.1em;box-shadow:0 4px 16px #16204442}#watch:hover span{background:#096a73}
+</style></head>
+<body id="top">
+<header><a class="logo" href="../#work">Kritika <i>Rani</i></a><nav aria-label="Case study"><a href="#research">Research</a><a href="#play">Gameplay</a><a href="#cast">Characters</a><a href="#design">Testing</a><a href="#final">Game</a></nav></header>
+<main>
+<section class="hero">
+<div><span class="label">03 &nbsp; / &nbsp; Interaction design</span><h1>Value <em>Adventure</em></h1>
+<p>A cooperative game for children aged 8–12. Each turn asks players to make a choice, talk it through or try a challenge together.</p>
+<a class="play" href="https://storybook-adventure-friends.lovable.app/" target="_blank" rel="noopener">Play the game <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+<div class="meta"><span>1–4 players</span><span>Playable prototype</span></div></div>
+<figure class="film"><div class="stage"><video playsinline preload="none" poster="assets/poster.webp" src="assets/trailer.mp4" aria-label="Value Adventure seven-second trailer"></video><button id="watch" aria-label="Play the seven-second trailer"><span><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0L11 6 1 12Z"/></svg> Play trailer</span></button></div>
+<svg class="star" aria-hidden="true" viewBox="0 0 66 76"><path id="star" d="M33 3Q37 33 63 38Q37 43 33 73Q28 43 3 38Q28 33 33 3Z" stroke="#25304c" stroke-width="2.5" fill="#ffcb56"/></svg>
+<svg class="star two" aria-hidden="true" viewBox="0 0 66 76"><use href="#star"/></svg>
+<figcaption><span>Game trailer &nbsp; / &nbsp; 00:07</span><a href="#play">Explore a turn ↓</a></figcaption></figure></section>
+<section id="research"><div class="split"><div><span class="label">01 &nbsp; / &nbsp; Research</span><h2>What if taking a turn feels like <em>being put on the spot?</em></h2></div>
+<div><p>In interviews, some children were eager to perform actions in front of friends. Others felt overwhelmed by the idea of answering a question in a group.</p><p>That difference shaped the brief. How could the game give a quieter player a way in while keeping a more competitive player interested?</p></div></div>
+<div class="stats">
+<article><small>50 parent responses</small><h3>Time to talk</h3><p>Parents favoured discussion and short periods of screen time. The early concept paired a board game with a digital companion for prompts and feedback.</p></article>
+<article><small>Interviews · Ages 8–12</small><h3>A familiar face</h3><p>Children talked about fictional characters they knew from screens. Animal costumes gave each player a recognisable identity before the first turn.</p></article>
+<article><small>Competitive play</small><h3>A different goal</h3><p>Parents described frustration after losing. Alongside points, the design explores feedback on how players respond to each other.</p></article></div>
+<details><summary>How the research shaped the game</summary><p>The design study compared Monopoly, Ludo, Free Fire and Social Quest. It brought the familiarity of dice and turns together with the everyday social dilemmas found in story-based play.</p><p>Three personas captured different needs. Aarav wanted clear rules, Meera preferred storytelling without a spotlight, and Kabir liked making decisions quickly. The design challenge was to keep one player’s speed from setting the pace for everyone.</p><div class="pair space"><button class="link" data-map="mood">View the mood board +</button></div></details></section>
+<section class="lagoon" id="play"><div class="split turn"><div><span class="label">02 &nbsp; / &nbsp; Interaction flow</span><h2>Inside <em>a turn</em></h2>
+<div class="controls" aria-label="Preview a game moment"><button data-turn="0" aria-pressed="true">Roll</button><button data-turn="1" aria-pressed="false">Choose</button><button data-turn="2" aria-pressed="false">Match</button></div>
+<div id="roundText" aria-live="polite"><h3>Who goes next?</h3><p>The board highlights the current player and gives them one clear action. Rolling the die reveals a challenge.</p></div></div>
+<figure><button class="pic"><img id="turn" src="assets/round.webp" alt="Round one board with the active player and dice button"></button><figcaption id="caption">01 &nbsp; / &nbsp; The board</figcaption></figure></div>
+<details open><summary>How the five parts of the game connect</summary>
+<ol class="map"><li><b>Welcome</b>Read the rules and begin.</li><li><b>Setup</b>Choose the number of players, names and avatars.</li><li><b>Play</b>Roll, respond and see feedback. Pass the turn.</li><li><b>Results</b>Review the group’s progress and reflect.</li><li><b>Dashboard</b>Explore individual strengths and suggested activities.</li></ol>
+<p class="note">In the proposed flow, the dice can lead to an action, a question or a mini-game. Each route returns to the board for the next turn.</p></details></section>
+<section class="split" id="cast"><div><span class="label">03 &nbsp; / &nbsp; Character development</span><h2>Four ways to <em>join the party</em></h2><p>One child-sized silhouette ties the cast together. Each hood changes the outline enough to help players recognise their avatar on a crowded board.</p>
+<div class="controls" aria-label="Character studies"><button data-cast="lion" aria-pressed="true">Lion</button><button data-cast="duck" aria-pressed="false">Duck</button><button data-cast="frog" aria-pressed="false">Frog</button><button data-cast="dino" aria-pressed="false">Dino</button></div>
+<p aria-live="polite" id="bio">A round mane frames the face. The side and back views show how the scalloped outline stays visible as the character turns.</p>
+<div class="pair"><button class="link" data-map="logo">Logo exploration +</button><button class="link" data-map="team">Group artwork +</button></div></div>
+<figure class="card"><button class="pic"><img loading="lazy" id="castImage" src="assets/lion.webp" alt="Lion character development sheet"></button><figcaption>From basic shapes to the finished costume.</figcaption></figure></section>
+<section id="design" class="lilac"><span class="label">04 &nbsp; / &nbsp; Testing and iteration</span>
+<div class="row"><h2>From a storybook to <em>a playable world</em></h2><p>Early testing revealed a problem. Children could follow the illustrations, but the interface gave them too few clues about what to touch. Interest faded during longer sessions.</p></div>
+<div class="grid space">
+<figure><button class="pic"><img loading="lazy" src="assets/early.webp" alt="Eight early wireframes from player setup through the team dashboard"></button><figcaption><b>Early flow.</b> A sequence of screens explained the rules, timer and score. The player’s next move was easy to miss.</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/choice.webp" alt="Revised dilemma screen with three responses to a teammate making mistakes"></button><figcaption><b>Revised interaction.</b> A single question sits above three large choices. The island scenery recedes behind the decision.</figcaption></figure></div>
+<div class="stats"><article><small>01 / Attention</small><h3>One decision</h3><p>A pale panel separates the question from the landscape so the player can focus on a response.</p></article>
+<article><small>02 / Participation</small><h3>A change of pace</h3><p>Memory Meadow gives children something to do together between conversations.</p></article>
+<article><small>03 / Feedback</small><h3>Progress to discuss</h3><p>The dashboard concept groups feedback under Connect, Think, Emotion and Action. A reflection prompt gives players a way to talk about their choices.</p></article></div>
+<div class="space"><button class="link" data-map="story">Explore the six-scene storyboard +</button></div>
+<details><summary>Research references</summary><p>Bandura (1977), <i>Social Learning Theory</i> · Johnson &amp; Johnson (2009), <i>Social Interdependence Theory and Cooperative Learning</i> · Kohlberg (1984), <i>The Psychology of Moral Development</i> · Government of India (2020), <i>National Education Policy</i> · Piaget (1952), <i>The Origins of Intelligence in Children</i>.</p></details></section>
+<footer id="final"><div class="split"><div><span class="label">05 &nbsp; / &nbsp; Playable prototype</span><h2>What would <em>you do?</em></h2><p>Imagine a teammate keeps getting things wrong. Do you take over or help them try again? Open the game and see how your group responds.</p><a class="play" href="https://storybook-adventure-friends.lovable.app/" target="_blank" rel="noopener">Start adventure <span>→</span></a></div>
+<div><h3>The next playtest</h3><p>Can children find their next move without an adult’s help? I’d also look at who speaks first, who gets interrupted and whether quieter players get more opportunities to participate.</p></div></div>
+<div class="row"><a href="../#work">← Back to the garden</a><a href="../?project=seed-soul">Next · Seed Soul →</a></div></footer>
+</main>
+<dialog aria-label="Enlarged project artwork"><aside class="row"><button id="zoom">Zoom in +</button><button id="close">Close ×</button></aside><div><img id="detail" alt=""></div></dialog>
+<script>
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const film=q('video'),watch=q('#watch');
+watch.onclick=async()=>{watch.hidden=true;film.controls=true;film.focus();try{await film.play()}catch{film.controls=true}};
+film.onended=()=>{film.controls=false;film.load();watch.hidden=false};
+const art={round:q('#turn').src,choice:q('#design .grid figure:last-child img').src,memory:'assets/memory.webp',lion:q('#castImage').src,duck:'assets/duck.webp',frog:'assets/frog.webp',dino:'assets/dino.webp',mood:'assets/mood.webp',story:'assets/story.webp',logo:'assets/logo.webp',team:'assets/team.webp'};
+const turns=[
+['round','Who goes next?','The board highlights the current player and gives them one clear action. Rolling the die reveals a challenge.','The board'],
+['choice','How would you help?','A teammate keeps getting things wrong. Players can show them how, take over or cheer them on. The interesting part is explaining the choice.','A social dilemma'],
+['memory','Find the pairs','In Memory Meadow, players turn over cards to find matches. A visual task gives children another way to participate.','A mini-game']];
+const bios={lion:q('#bio').textContent,duck:'A bright yellow hood and an orange bill make Duck easy to spot. The turnaround shows how the bill projects beyond the face.',frog:'Two raised eyes give Frog a distinctive outline. The sketches explore cheek patches and a shell-like backpack as the character turns.',dino:'A row of spikes runs down the hood and back. In profile, the tail makes Dino easy to distinguish from the other green character.'};
+function select(key,fn){const group=all('[data-'+key+']');group.forEach(b=>b.onclick=()=>{group.forEach(v=>v.setAttribute('aria-pressed',v===b));fn(b.dataset[key],b.textContent)})}
+select('turn',n=>{const [key,title,copy,label]=turns[n];q('#turn').src=art[key];q('#turn').alt=label;q('#roundText h3').textContent=title;q('#roundText p').textContent=copy;q('#caption').textContent='0'+(+n+1)+'  /  '+label});
+select('cast',(key,name)=>{q('#castImage').src=art[key];q('#castImage').alt=name+' character development sheet';q('#bio').textContent=bios[key]});
+const modal=q('dialog'),detail=q('#detail');
+function show(src,alt){detail.src=src;detail.alt=alt;detail.className='';q('#zoom').textContent='Zoom in +';modal.showModal();detail.parentNode.scrollTo(0,0)}
+all('.pic').forEach(b=>b.onclick=()=>show(b.firstChild.src,b.firstChild.alt));
+all('[data-map]').forEach(b=>b.onclick=()=>show(art[b.dataset.map],b.textContent));
+q('#close').onclick=()=>modal.close();
+q('#zoom').onclick=detail.onclick=()=>{let big=detail.classList.toggle('big');q('#zoom').textContent=big?'Zoom out −':'Zoom in +';detail.parentNode.scrollTo(0,0)};
+const links=[...all('nav a')];function highlight(){const link=links.filter(a=>q(a.hash).getBoundingClientRect().top<innerHeight*.4).pop();links.forEach(a=>a.classList.toggle('active',(innerHeight+scrollY>=document.body.scrollHeight-2?a.hash==='#final':a===link)))}
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script><script>const heading=document.querySelector('h1');if(heading&&!location.hash){heading.tabIndex=-1;heading.focus({preventScroll:true})}window.addEventListener('pagehide',()=>document.querySelector('video')?.pause())</script></body></html>

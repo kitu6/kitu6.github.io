@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strō — Stubble to paper · Kritika Rani</title>
+<style>
+@font-face{font-family:F;src:url(assets/Fraunces_400Regular.ttf)}
+@font-face{font-family:F;src:url(assets/Fraunces_400Regular_Italic.ttf);font-style:italic}
+@font-face{font-family:D;src:url(assets/DMSans_400Regular.ttf)}
+@font-face{font-family:D;src:url(assets/DMSans_700Bold.ttf);font-weight:bold}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{--paper:#faf7ee;--ink:#272c1d;--accent:#8e451e;--rule:#897e6255;margin:0;color:var(--ink);background:var(--paper);font:clamp(16px,1.27vw,21px)/1.6 D,sans-serif}
+header,nav,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:1.6em}
+header{height:66px;padding:0 5vw;position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--rule);font-size:14px}
+nav{gap:2.3vw}a,button{color:inherit;text-decoration:none;cursor:pointer}nav a{padding:5px 0;border-bottom:2px solid transparent}nav a.current,nav a:hover{border-color:var(--accent);color:var(--accent)}
+.logo{font:22px F;letter-spacing:-.06em}.logo i,em,.tag{color:var(--accent)}
+button{border:0;background:none;font:inherit;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bf792f;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font:400 1em/1.04 F,Georgia;letter-spacing:-.048em}h2{font-size:clamp(37px,4.6vw,82px);max-width:18ch;text-wrap:balance}h3{font-size:clamp(24px,2.25vw,42px)}p{max-width:60ch;margin-top:1em}
+.tag,small{display:block;font:bold 11px/1.5 D;letter-spacing:.15em;text-transform:uppercase}
+.tag{margin-bottom:22px}
+.hero{display:grid;grid-template-columns:44% 56%;background:#f2eddf}
+.intro{padding:6vw 4vw 5vw 6vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+h1{font-size:clamp(102px,12vw,235px);line-height:.95;letter-spacing:-.075em;margin-left:-.04em}
+.intro em{font:italic 3.05vw F;letter-spacing:-.045em}
+.intro p{max-width:33ch;margin:1.5em 0 2em}
+.link{display:inline-flex;align-items:center;gap:1em;border-bottom:1px solid;padding-bottom:5px;font-weight:bold;font-size:14px}
+.pic{display:block;width:100%;position:relative;overflow:hidden;cursor:zoom-in}img{width:100%;display:block}
+.pic:after{content:'+';font:22px D;position:absolute;bottom:14px;right:14px;background:#faf7eee8;color:var(--ink);width:34px;line-height:34px;border-radius:50%;text-align:center}
+.pic:hover:after{background:#fff}
+.hero .pic img,.fill img{height:100%;object-fit:cover;position:absolute;inset:0}
+.hero .pic{min-height:43vw}.hero .pic img{object-position:52% center}
+section,footer{padding:clamp(54px,7vw,140px) 6vw}
+.duo,.cols{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.cols{grid-template-columns:1fr 1fr 1fr;gap:3vw;align-items:start;margin-top:4vw}
+.cols article{border-top:1px solid var(--rule);padding-top:1.4em}
+.cols p,figcaption,.note,details{font-size:max(15px,.88em)}figcaption{margin-top:12px}
+.cols strong{display:block;margin-top:18px;color:var(--accent);font-size:15px}
+.fill{aspect-ratio:1.46}
+.dark{background:#283023;color:#fff9e7;--rule:#e5dab74f}.dark em,.dark .tag{color:#ebbd83}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0 2vw;list-style:none;padding:0;margin:2em 0 0;counter-reset:item}
+.steps li{padding:1em 0;border-top:1px solid var(--rule);font-size:.9em}
+.steps li:before{counter-increment:item;content:counter(item,decimal-leading-zero);color:#e7bb83;margin-right:1em;font:italic 1em F}
+details{margin-top:1.6em;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1em 0}
+summary{cursor:pointer;font-weight:bold}
+.space{margin-top:3.5vw}.collection .duo{gap:2vw;align-items:start}.collection .duo p{margin:0;max-width:40ch}.collection .duo .pic img{aspect-ratio:1.54;object-fit:cover}
+.pale{background:#eee8d9}.tall{aspect-ratio:1/1.1}.tall img{height:100%;object-fit:contain}
+.actions{justify-content:flex-start;margin-top:1.6em;gap:1.2em;flex-wrap:wrap}
+.actions button[aria-pressed=true]{color:var(--accent);border-bottom:2px solid}
+.actions button{font-size:15px;border-bottom:2px solid transparent;padding:6px 0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin:3em 0 2em}
+.flow div{border-top:1px solid var(--rule);padding-top:1em}.flow p{font-size:.9em}.flow small{margin-bottom:16px;color:var(--accent)}
+.cost{border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.94em;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:.85em 0;text-align:right}th:first-child,td:first-child{text-align:left}tbody th{font-weight:400}tr.total{color:var(--accent);font-weight:bold}
+footer{padding-top:4vw;padding-bottom:4vw}footer .line{margin-top:3em;border-top:1px solid var(--rule);padding-top:1.5em;font-size:14px}
+dialog{border:0;background:#171810f7;color:white;max-width:100vw;max-height:100dvh;width:100%;height:100%;padding:0}
+dialog::backdrop{background:#151712}dialog div{height:calc(100% - 64px);display:grid;overflow:auto}
+dialog img{height:100%;width:100%;object-fit:contain;min-height:0;min-width:0;cursor:zoom-in}
+dialog img.big{height:auto;width:max(150vw,1500px);max-width:none;cursor:zoom-out}
+dialog .line{padding:0 4vw;height:64px;font-size:15px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:800px){
+header{height:auto;display:block;padding:10px 5%;text-align:center}nav{font-size:12px;gap:0;margin-top:5px}html{scroll-padding-top:96px}
+.hero,.duo,.cols,.flow{grid-template-columns:1fr}.intro{padding:44px 6vw 35px}.intro em{font-size:32px}.intro p{margin:18px 0 24px}.hero .pic{min-height:64vw}h1{font-size:106px}.tag{margin-bottom:16px}
+.space,.cols{margin-top:28px}.cols,.collection .duo,.flow{gap:26px}.cols strong{margin-top:9px}.steps{gap:0 15px}.steps li:before{display:block;margin-bottom:6px}.flow{margin:24px 0}.flow small{margin-bottom:8px}.cost table{font-size:14px}.cost th:first-child{width:40%}footer{padding:50px 6vw}.line{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sheets{grid-column:1/-1}.sheets .duo{gap:2vw}.sheets .pic{background:white;aspect-ratio:1.48;border:1px solid var(--rule);padding:0 1%}.sheets .pic:after{top:5px;right:5px;bottom:auto;background:#283023;color:white;width:26px;line-height:26px;font-size:18px}
+dialog div{display:flex}dialog img{flex:none;margin:auto}dialog img.big{width:clamp(940px,140vw,2600px)}
+@media(max-width:800px){.sheets .duo{gap:24px}.sheets{margin-top:18px}.sheets .pic:after{width:20px;line-height:20px;font-size:16px}.hero .pic{order:-1}.intro{padding-top:28px}.intro .tag{margin-bottom:10px}}
+</style></head>
+<body id="top">
+<header><a href="../#work" class="logo" aria-label="Back to the garden">← Kritika <i>Rani</i></a><nav aria-label="Case study"><a href="#research">Research</a><a href="#paper">Process</a><a href="#range">Collection</a><a href="#system">System</a><a href="#cost">Costing</a></nav></header>
+<main>
+<div class="hero"><div class="intro"><span class="tag">02 &nbsp; / &nbsp; Circular product design</span><h1>Strō</h1><em>Stubble to paper</em><p>A proposal for women’s self-help groups to turn rice and wheat straw into handmade paper, notebooks and stationery kits.</p><a class="link" href="#range">View the collection <span>↓</span></a></div>
+<button class="pic"><img src="assets/collection.webp" alt="Proposed stationery gift assortment arranged with straw in a basket"></button></div>
+<section id="research">
+<div class="duo"><div><span class="tag">01 &nbsp; / &nbsp; Research insights</span><h2>The short window <em>after harvest</em></h2><p>Between harvesting one crop and planting the next, farmers have little time to clear their fields. Could a local papermaking workshop collect the straw quickly enough to make it worth saving?</p></div>
+<button class="pic fill"><img src="assets/harvest.webp" alt="Cut stalks and loose straw after harvest"></button></div>
+<div class="cols">
+<article><h3>Farmers</h3><p>Clearing a field on time takes priority. A buyer for the straw helps only if collection is simple and reliable.</p><strong>Arrange pickup near the farm.</strong></article>
+<article><h3>Women producers</h3><p>Interest in group production depended on access to training and support. Local sales felt less risky.</p><strong>Share tools and start with nearby buyers.</strong></article>
+<article><h3>Buyers</h3><p>Consumers cared about appearance and authenticity. Retailers also needed a consistent finish, price and supply.</p><strong>Show the fibre and check each batch.</strong></article>
+</div></section>
+<section id="paper" class="dark"><div class="duo">
+<div><span class="tag">02 &nbsp; / &nbsp; Material exploration</span><h2>How straw becomes <em>a sheet</em></h2><p>The proposal pairs a smoother rice-straw paper with writing products and a coarser wheat-straw paper with packaging. Samples would need testing for ink absorption, strength and fold quality.</p></div>
+<figure><button class="pic"><img src="assets/mould.webp" alt="Wet pulp being lifted from water on a framed mesh screen"></button><figcaption>Water drains through the mesh, leaving a thin layer of fibres on the frame.</figcaption></figure></div>
+<details><summary>Explore the proposed ten-step process</summary>
+<ol class="steps"><li>Collect, clean and cut the straw.</li><li>Soak the fibres to soften them.</li><li>Cook the straw to separate the fibres.</li><li>Wash the softened material.</li><li>Beat the fibres into pulp.</li><li>Adjust colour or strength if needed.</li><li>Lift a thin layer on a mesh screen.</li><li>Press out excess water.</li><li>Dry the sheet flat.</li><li>Trim to the desired size.</li></ol></details></section>
+<section class="collection" id="range"><div class="duo"><div><span class="tag">03 &nbsp; / &nbsp; The collection</span><h2>Paper for <em>daily use</em></h2></div><p>The collection starts with the texture of the sheet. Uncoated covers, folded edges and tightly rolled pencils show the fibre at different scales.</p></div>
+<button class="pic space"><img src="assets/range.webp" loading="lazy" alt="Five stationery studies showing files, a notebook, an envelope, a pencil holder and rolled paper pencils"></button>
+<div class="duo space"><figure><button class="pic"><img loading="lazy" src="assets/file.webp" alt="Paper file folders with tied notes and document sleeves"></button><figcaption><b>For the desk</b> &nbsp; A reusable folder keeps loose papers together.</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/kit.webp" alt="Rural stationery kit showing a farm logbook, note pad, envelope and file"></button><figcaption><b>For the field</b> &nbsp; A farmer’s logbook anchors a kit for everyday record keeping.</figcaption></figure></div></section>
+<section class="pale duo"><button class="pic tall"><img id="pack" src="assets/open.webp" loading="lazy" alt="Open stationery box with wrapped paper nestled in straw"></button><div><span class="tag">04 &nbsp; / &nbsp; Identity and packaging</span><h2>A name drawn <em>from straw</em></h2><p>The line above the ō suggests continuity from one use of the material to the next. Inside the box, the straw surrounding the paper lets someone see the raw material beside the finished sheet.</p>
+<div class="actions" aria-label="Packaging views"><button aria-pressed="true" data-show="open">Inside the box</button><button aria-pressed="false" data-show="identity">Story card</button><button aria-pressed="false" data-show="box">Cover</button></div></div></section>
+<section id="system"><span class="tag">05 &nbsp; / &nbsp; Service design</span><h2>Who makes <em>the paper?</em></h2><p>In the proposed model, a women’s self-help group connects farms with local stationery buyers. The same group coordinates collection, shared production and sales.</p>
+<div class="flow">
+<div><small>01 &nbsp; Farm</small><h3>Collect</h3><p>Agree on collection dates with farmers and bundle the dry straw for local transport.</p></div>
+<div><small>02 &nbsp; Workshop</small><h3>Make</h3><p>Train members to prepare pulp and share frames, presses and drying space.</p></div>
+<div><small>03 &nbsp; Studio</small><h3>Finish</h3><p>Check the sheets, keep them dry and turn suitable batches into stationery.</p></div>
+<div><small>04 &nbsp; Market</small><h3>Sell</h3><p>Supply local shops and explore paper recovery with waste collectors after use.</p></div></div>
+<div class="actions"><button class="link" data-map="journey">Producer journey +</button><button class="link" data-map="blueprint">Service blueprint +</button></div></section>
+<section class="duo cost" id="cost"><div><span class="tag">06 &nbsp; / &nbsp; Preliminary costing</span><h2>What would a sheet <em>cost?</em></h2><p>Two workshop scenarios model 25 working days per month. Each spreads the equipment cost over a year.</p><p class="note"><b>What needs checking</b><br>Both estimates allow ₹8,750 a month for labour. At ₹350 per day, that covers 25 person-days in total. The group estimate needs a staffing schedule, and the sheet sizes need to match before comparing costs.</p></div>
+<div><table aria-label="Preliminary workshop costs in rupees"><thead><tr><th>Scenario</th><th>1 maker</th><th>10 makers</th></tr></thead><tbody>
+<tr><th>Sheet size</th><td>A4</td><td>A1</td></tr><tr><th>Sheets per month</th><td>500</td><td>2,000</td></tr><tr><th>Setup</th><td>₹1,050</td><td>₹15,100</td></tr><tr><th>Monthly expenses</th><td>₹10,674</td><td>₹21,750</td></tr><tr class="total"><th>Cost per sheet</th><td>₹21.52</td><td>₹11.50</td></tr></tbody></table>
+<details><summary>How the estimate works</summary><p>Each sheet carries a share of the monthly expenses and equipment cost. Packaging adds ₹1 per sheet and is excluded from both estimates.</p><p><b>One maker · A4</b><br>(₹10,674 + ₹1,050 ÷ 12) ÷ 500 = ₹21.52</p><p><b>Ten makers · A1</b><br>(₹21,750 + ₹15,100 ÷ 12) ÷ 2,000 = ₹11.50</p></details></div>
+<div class="sheets"><span class="tag">Original cost sheets</span>
+<div class="duo">
+<figure><button class="pic"><img loading="lazy" src="assets/cost-one.webp" alt="Original cost sheet for one maker, including tools, materials and labour"></button><figcaption>01 &nbsp; / &nbsp; One maker · A4 paper</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/cost-ten.webp" alt="Original group cost sheet including press, premises, labour and utilities"></button><figcaption>02 &nbsp; / &nbsp; Ten makers · A1 paper</figcaption></figure>
+</div></div></section>
+<footer class="dark"><div class="duo"><div><span class="tag">Reflection &nbsp; / &nbsp; Concept stage</span><h2>The next test is <em>a small batch.</em></h2><p>Can the group collect straw in time, make sheets of consistent quality and pay each maker fairly? A pilot would track collection time, labour hours and usable sheets per batch, then test the paper with writers and local retailers.</p></div><button class="pic"><img loading="lazy" src="assets/box.webp" alt="Strō kraft stationery box with a printed wheat mark"></button></div>
+<div class="line"><a href="../#work">← Back to the garden</a><a href="../?project=value-adventure">Next · Value Adventure →</a></div></footer>
+</main>
+<dialog aria-label="Enlarged project visual"><aside class="line"><button id="zoom">Zoom in +</button><button id="close">Close ×</button></aside><div><img alt="" id="detail"></div></dialog>
+<script>
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),pack=q('#pack'),modal=q('dialog'),detail=q('#detail');
+const art={open:'assets/open.webp',box:'assets/box.webp',identity:'assets/identity.webp',journey:'assets/journey.webp',blueprint:'assets/blueprint.webp'};
+const labels={open:pack.alt,box:'Closed kraft presentation box',identity:'Brand mark and story card mockup'};
+all('[data-show]').forEach(b=>b.onclick=()=>{const k=b.dataset.show;pack.src=art[k];pack.alt=labels[k];pack.parentNode.setAttribute("aria-label","Enlarge image — "+pack.alt);all('[data-show]').forEach(v=>v.setAttribute('aria-pressed',v===b))});
+function show(src,alt){detail.src=src;detail.alt=alt;detail.className='';q('#zoom').textContent='Zoom in +';modal.showModal();detail.parentNode.scrollTo(0,0)}
+all('.pic').forEach(b=>b.onclick=()=>show(b.firstChild.src,b.firstChild.alt));
+all('[data-map]').forEach(b=>b.onclick=()=>show(art[b.dataset.map],b.textContent));
+q('#close').onclick=()=>modal.close();
+q('#zoom').onclick=detail.onclick=()=>{let big=detail.classList.toggle('big');q('#zoom').textContent=big?'Zoom out −':'Zoom in +';detail.parentNode.scrollTo(0,0)};
+all('img').forEach(i=>{if(i.closest('.pic')) i.closest('.pic').setAttribute('aria-label','Enlarge image — '+i.alt)});
+const links=[...all('nav a')];function highlight(){const link=links.filter(a=>q(a.hash).getBoundingClientRect().top<innerHeight*.4).pop();links.forEach(a=>a.classList.toggle('current',a===link))}
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script><script>const heading=document.querySelector('h1');if(heading&&!location.hash){heading.tabIndex=-1;heading.focus({preventScroll:true})}window.addEventListener('pagehide',()=>document.querySelector('video')?.pause())</script></body></html>

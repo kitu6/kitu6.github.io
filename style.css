@@ -1,0 +1,142 @@
+.view{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b68090 #150e19}
+.scene{position:relative;width:100%;min-width:760px;aspect-ratio:1902/827;isolation:isolate;container-type:inline-size}
+.land{width:100%;display:block}
+.door{position:absolute;top:26.6%;height:45.37%;width:var(--w);left:var(--x);border:0;background:transparent;cursor:pointer;padding:0;color:white;outline:none;overflow:visible}
+.portal{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 0 0 / 33% 33% 0 0;perspective:40cqw;perspective-origin:50% 52%;opacity:0;transition:opacity 0s .98s;pointer-events:none;background:#201522}
+.active .portal,.peek .portal{opacity:1;transition-delay:0s}
+.world,.leaf,.fx{position:absolute;inset:0}
+.world{background-image:url(00-garden/inside.png);background-size:var(--size);background-position:var(--pos);transform:scale(1.14);transition:transform 1.35s ease-out}
+.active .world{transform:scale(1)}
+.world:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 1.4cqw .34cqw #1a0b14b0;border-radius:inherit}
+.leaf{background-image:url(00-garden/garden.png);background-size:var(--closed);background-position:var(--where);transform-origin:0 50%;transition:transform .94s cubic-bezier(.3,.02,.15,1),filter .85s;backface-visibility:hidden;transform:rotateY(0deg)}
+.left{clip-path:inset(0 49.85% 0 0)}
+.right{clip-path:inset(0 0 0 49.85%);transform-origin:100% 50%;--sign:-1}
+.peek{--degrees:22deg}
+.active{--degrees:95deg}
+:is(.active,.peek) .leaf{transform:rotateY(calc(var(--sign,1) * var(--degrees)));filter:brightness(.73)}
+.active .leaf{filter:brightness(.43)}
+.door:focus-visible .portal,.door:focus-visible{outline:3px solid white;outline-offset:4px;border-radius:50% 50% 0 0 / 33% 33% 0 0}
+/* Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:Garden;src:url(garden-6161.ttf);font-style:normal;font-weight:400;}
+@font-face{font-family:Garden;src:url(garden-895102.ttf);font-style:italic;font-weight:400;}
+@font-face{font-family:Garden;src:url(garden-1438519.ttf);font-style:normal;font-weight:700;}
+
+h1{font:400 clamp(32px,4.5vw,78px)/1.04 Garden,serif;letter-spacing:-.035em;text-wrap:balance}
+h1 em{color:#f4b6c9}
+p{font:400 clamp(12px,1.08vw,17px)/1.4 system-ui;letter-spacing:.04em;color:#e5ccd7}
+.scene:before{content:"";position:absolute;inset:78% 0 0;background:linear-gradient(transparent,#130919b8 43%,#130919e3 83%,#150e19);pointer-events:none}
+.name{position:absolute;top:131%;left:50%;transform:translateX(-50%);font:700 2.46cqw/1.1 Garden,serif;color:#fff4df;text-shadow:0 2px 6px #100716;white-space:nowrap;letter-spacing:-.025em}
+.d0 .name,.d1 .name{letter-spacing:.055em;font-size:2.25cqw;line-height:1.21}
+.name:before{content:"";display:block;width:5.1cqw;height:.64cqw;margin:0 auto .38cqw;background:linear-gradient(90deg,transparent,#fbd7ab 37%,transparent 38% 62%,#fbd7ab 63%,transparent) center/100% 1px no-repeat}
+.name:after{content:"";position:absolute;top:.095cqw;left:50%;width:.45cqw;height:.45cqw;background:#fbd7ab;transform:translateX(-50%) rotate(45deg)}
+:is(.active,.peek) .name:after{background:var(--light);box-shadow:0 0 .7cqw var(--light)}
+
+:is(.active,.peek) .name{color:var(--light);border-color:currentColor}
+.fx{opacity:0;transition:opacity .4s;pointer-events:none}
+:is(.active,.peek) .fx{opacity:1}
+.fx i{position:absolute;top:95%;left:var(--l);width:.32cqw;height:.32cqw;background:var(--light);box-shadow:0 0 .5cqw var(--light);animation:rise 3s var(--t) infinite linear paused;border-radius:50%}
+:is(.active,.peek) i{animation-play-state:running}
+.d1 i{border-radius:100% 0;width:.25cqw;height:.55cqw}
+.d2 i{clip-path:polygon(50% 0,65% 36%,100% 50%,65% 63%,50% 100%,35% 63%,0 50%,35% 36%);width:.7cqw;height:.7cqw}
+.d3 i{border-radius:100% 0;width:.52cqw;height:.82cqw;animation-direction:reverse}
+@keyframes rise{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0;transform:translate(1cqw,-16cqw) rotate(230deg)}}
+@media(max-width:759px){.scene{width:190vw;min-width:760px}.view{scroll-snap-type:x proximity}.door{scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.scene *{transition:none!important;animation:none!important}.fx{display:none}}
+
+@font-face{font-family:Body;src:url(04-seed-soul/assets/DMSans_400Regular.ttf);font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;background:#150e19;color:#fff4e9;font:17px/1.6 Body,Arial,sans-serif}a,button{color:inherit;background:none;border:none;font:inherit;cursor:pointer;text-decoration:none}a:hover,button:hover,nav [aria-current]{color:#ffb4c5}.skip{position:fixed;top:-80px;background:#201421;z-index:10}.skip:focus{top:0}nav,#links,.actions,.switch,.proof a{display:flex;align-items:center;gap:clamp(15px,2.5vw,45px)}nav{position:fixed;inset:15px 5% auto;z-index:6;justify-content:space-between;background:#160d19ed;border:1px solid #f9dfbf35;border-radius:40px;padding:10px 28px;font-size:15px}.brand{font:700 25px Garden,Georgia}.switch,#menu{display:none}h1,h2,h3{font:500 clamp(44px,5vw,88px)/1 Garden,Georgia;margin:18px 0;letter-spacing:-.035em}h1{font-size:clamp(55px,6.7vw,126px)}em{color:#ffc2ce}small{color:#f3d6ad;font-size:13px;text-transform:uppercase;letter-spacing:2px}#home,#contact{background:linear-gradient(0deg,#150e19,transparent 20%),linear-gradient(90deg,#100815f7,#170b1bce 37%,#13081818 80%),url(hero.webp) 70% center/cover;min-height:94svh;padding:122px 7% 80px;display:grid;align-content:center}#home p{max-width:46ch;font-size:clamp(17px,1.4vw,21px);margin:25px 0 36px}.actions{flex-wrap:wrap;font-size:16px}.primary{background:#ffe1cd;color:#291523;padding:13px 23px;border-radius:32px}.primary:hover{background:white;color:#501730}header{text-align:center;padding:40px 5% 8px}header p{color:#eccdd6}#work{padding-bottom:40px}.name{top:126%}.name b{display:block;font:400 clamp(12px,1.05cqw,21px)/1.25 Body,Arial;letter-spacing:0;margin-top:.28cqw;text-shadow:0 1px 4px black,0 0 8px #000}.view{background:#150e19}.row{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:7vw 0;margin:0 8%;border-top:1px solid #ffdfcf33}#about{padding-top:9vw}h3{font-size:34px}article+article,.proof a{border-top:1px solid #ffdfcf33;padding:24px 0}article{padding-bottom:18px}.proof a{justify-content:space-between;flex-wrap:wrap;gap:6px}.proof em{font:italic 23px Garden}#contact{min-height:65svh;background-image:linear-gradient(#150e19,#150e19ba),url(hero.webp);background-size:cover;padding-block:90px 30px}#contact p{margin:8px 0 30px}footer{margin-top:90px;font-size:14px}
+@media(max-width:759px){.switch{display:flex;justify-content:center;font-size:14px}.switch button{font-size:24px;width:48px;height:48px}.row{display:block;padding:45px 0}.row h2{margin-bottom:32px}#menu{display:block;padding:6px}nav{padding:6px 19px}#links{display:none}#links.open{display:grid;position:absolute;inset:100% 0 auto;background:#201221;padding:24px;border-radius:22px}.brand{font-size:22px}#home{background-position:65%;background-image:linear-gradient(0deg,#150e19,#150e19ba 55%,#150e1930),url(hero.webp);align-content:end;padding:135px 6% 55px}h1{font-size:10.3vw}#home p{font-size:16px}.primary{padding:12px 16px}.actions{font-size:14px}header{padding-top:18px}.scene{min-width:930px}.name{top:124%}header p{font-size:15px}h2{font-size:39px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:1000px){#work header{padding:12px 0 8px}#work h2{font-size:clamp(39px,3.7vw,68px);margin:8px 0}#work header p{margin:5px 0}.scene{width:min(100%,max(1000px,calc((100svh - 230px)*2.3)));margin:auto}.view{background:#150e19}}

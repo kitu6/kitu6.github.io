@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reverse Vending Machine · Kritika Rani</title>
+<meta name="description" content="An M.Des capstone exploring public recycling in Chandigarh through dual inputs, separate material routes and service access.">
+<style>
+@font-face{font-family:Space;src:url(assets/SpaceGrotesk_700Bold.ttf);font-weight:700}
+@font-face{font-family:DM;src:url(assets/DMSans_400Regular.ttf)}
+@font-face{font-family:DM;src:url(assets/DMSans_700Bold.ttf);font-weight:bold}
+@font-face{font-family:Mono;src:url(assets/DMMono_400Regular.ttf)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{--ink:#142d26;--forest:#09593b;--acid:#d4f387;--paper:#f9faf6;--line:#1e45312f;background:var(--paper);color:var(--ink);margin:0;font:clamp(16px,1.25vw,21px)/1.58 DM,sans-serif}
+nav,header,.row,.actions,.bar{display:flex;align-items:center;gap:1.6em}
+header,.row,.bar{justify-content:space-between}
+header{position:sticky;top:0;z-index:6;padding:0 5.5vw;height:68px;background:var(--paper);border-bottom:1px solid var(--line)}
+a,button{color:inherit;cursor:pointer;text-decoration:none}
+button{font:inherit;background:none;padding:0;border:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e49619;outline-offset:4px}
+nav{font-size:14px;font-weight:bold;gap:2.3vw}nav a{border-bottom:2px solid transparent;padding:5px 0}nav a:hover,nav .current{color:var(--forest);border-color:var(--forest)}
+.logo{font:bold 22px Space;letter-spacing:-.055em}.logo span{color:var(--forest)}
+section,footer{padding:clamp(54px,6.5vw,144px) 6vw}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:bold 1em/1.03 Space,sans-serif;letter-spacing:-.055em}
+h1{font-size:5.35vw;margin-left:-.05em;line-height:.98}h1 span{display:block;color:var(--forest)}
+h2{font-size:clamp(37px,4.1vw,84px);max-width:18ch;text-wrap:balance}h3{font-size:clamp(22px,2vw,41px);letter-spacing:-.035em}
+p{max-width:55ch;margin-top:1em}.small,figcaption,details{font-size:max(15px,.88em)}
+.tag,small,.figid{display:block;font:normal clamp(11px,.86vw,16px)/1.5 Mono,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--forest)}
+.tag{margin-bottom:1.6em}.tag:before{content:'';display:inline-block;background:currentColor;width:.65em;height:.65em;margin-right:.8em}
+.split,.three,.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+.hero{padding:4vw 6vw;gap:2vw;grid-template-columns:51fr 49fr;background:linear-gradient(106deg,#f3f6ed,#e6ede6)}
+.hero p{max-width:38ch;font-size:1.08em;margin:1.6em 0}
+.actions{flex-wrap:wrap;gap:1.4em;font-size:15px;font-weight:bold}
+.cta{background:var(--forest);color:white;padding:14px 22px;border-radius:6px;display:inline-flex;align-items:center;gap:16px}
+.cta:hover{background:#163e30}.textlink{border-bottom:1px solid;padding:4px 0}
+.pic{display:block;position:relative;width:100%;cursor:zoom-in}
+img,video{display:block;width:100%}.pic:after{content:'+';position:absolute;right:12px;bottom:12px;border-radius:50%;width:34px;line-height:34px;background:#fffef4;color:var(--ink);font-size:21px;border:1px solid #abb6af}
+.pic:hover:after{background:var(--acid)}
+.plate{padding:1.3vw 1vw;position:relative;background:radial-gradient(#2b4c3525 .85px,transparent 1px) 0 0/17px 17px}
+.plate img{mix-blend-mode:multiply;filter:grayscale(.08) contrast(1.22)}
+.plate .pic{isolation:auto}.figid{text-align:center;margin-top:14px;letter-spacing:.035em}
+.dark{background:#123c30;color:#f8fbef;--line:#ffffff48}.dark small,.dark .tag,.dark a{color:var(--acid)}
+.strip{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;padding:2.25vw 6vw}
+.strip div{padding-left:2.7vw;border-left:1px solid var(--line)}
+.strip div:first-child{padding-left:0;border:0}
+.strip b{font:bold clamp(20px,2vw,44px) Space;letter-spacing:-.055em}
+.strip small{margin-bottom:4px}.space{margin-top:3.4vw}
+.three{grid-template-columns:repeat(3,1fr);gap:2.2vw;align-items:start}
+.photos img{aspect-ratio:1.46;object-fit:cover}.photos figure:last-child img{object-position:50% 66%}
+figcaption{margin-top:14px}figcaption b{display:block;font-size:1.12em;margin-bottom:4px}
+details{padding:1.15em 0;margin-top:2.1em;border-block:1px solid var(--line)}summary{font-weight:bold;cursor:pointer}details p{max-width:82ch}
+.pale{background:#e8eee4}
+.models .pic{background:#f9faf5;padding:1.6vw}.models img{height:16vw;object-fit:contain}
+.buttons{display:flex;gap:.65em;flex-wrap:wrap;margin-top:1.6em}
+.buttons button,.buttons a{font:bold 15px DM;border:1px solid var(--line);border-radius:5px;padding:.7em 1em}
+.buttons button:hover,.buttons [aria-pressed=true]{background:var(--acid);color:var(--ink)}
+.pale .buttons button:hover{background:var(--forest);color:white}
+.routing{grid-template-columns:42fr 58fr;gap:4vw}
+.mechanism{position:relative;background:#f1eeee;overflow:hidden;border-radius:6px}
+#locator{position:absolute;pointer-events:none;border:3px solid #eaff77;box-shadow:0 0 0 100vw #031c1559,0 0 10px #ffff98;border-radius:5px;transition:all .32s ease;left:9%;top:67%;width:21%;height:15%}
+.mechanism .pic:after{bottom:auto;top:9px;z-index:2}
+#response{min-height:10em;border-top:1px solid var(--line);margin-top:1.6em;padding-top:1.5em}
+#response small{margin-bottom:.8em}
+.route-note{margin-top:1em;font-size:14px;color:#dcebdc}
+.service{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
+.service article{border-top:1px solid var(--line);padding-top:1em}.service small{margin-bottom:18px}
+.service p{font-size:max(15px,.91em)}
+.film{background:#152a25}
+.watch{grid-template-columns:33fr 67fr;gap:4vw}
+video{aspect-ratio:16/9;background:#0e1b15;border-radius:6px}
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6em;margin-top:.8em}
+.chapters button{text-align:left;border-top:1px solid var(--line);padding:.95em 0;font-size:15px}
+.chapters span{font:13px Mono;color:var(--acid);margin-right:10px}.chapters button:hover{text-decoration:underline}
+footer .row{border-top:1px solid var(--line);margin-top:3em;padding-top:1.4em;font-weight:bold;font-size:15px}
+dialog{border:0;padding:0;color:white;background:#12241efc;width:100%;height:100%;max-width:100vw;max-height:100dvh}dialog::backdrop{background:#12241e}dialog div{display:flex;height:calc(100% - 60px);overflow:auto}dialog img{height:100%;object-fit:contain;background:#f4f6f0;flex:none;margin:auto;cursor:zoom-in}dialog img.big{width:max(145vw,1200px);height:auto;cursor:zoom-out}dialog .bar{height:60px;padding:0 4vw}body:has(dialog[open]){overflow:hidden}
+@media(max-width:900px){
+header{height:auto;padding:11px 5vw;text-align:center;display:block}nav{font-size:13px;justify-content:space-between;margin-top:6px}
+html{scroll-padding-top:100px}.hero,.split,.three{grid-template-columns:1fr;gap:26px}
+.hero{padding:36px 6vw 24px}.hero p{margin:1em 0}.hero .tag{margin-bottom:16px}
+h1{font-size:clamp(33px,10.4vw,78px)}.plate{width:100%;max-width:510px;justify-self:center}
+.actions{font-size:14px;gap:16px}.cta{padding:12px 14px;gap:8px}
+.strip,.service{grid-template-columns:1fr 1fr;gap:23px 12px}.strip{padding:26px 6vw}.strip div:nth-child(odd){padding:0;border:0}
+.strip small{font-size:10px;letter-spacing:0}.strip b{font-size:clamp(16px,4.45vw,26px)}.space{margin-top:26px}
+.models img{height:220px}.models .pic{padding:22px}
+#response{min-height:0}.chapters{grid-template-columns:1fr}.service h3{font-size:22px}
+.buttons button{font-size:14px}.figid{font-size:10px}}
+@media(max-width:380px){.service{grid-template-columns:1fr}nav{font-size:12px}.actions{gap:10px;font-size:13px}.cta{padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#locator{transition:none}}
+</style></head>
+<body id="top">
+<header><a class="logo" href="../#work">Kritika <span>Rani</span></a><nav aria-label="Project chapters"><a href="#field">Research</a><a href="#form">Form</a><a href="#inside">Sorting</a><a href="#service">Service</a><a href="#film">Podcast</a></nav></header>
+<main>
+<section class="hero"><div><span class="tag">01 / Industrial design · M.Des capstone</span>
+<h1>Reverse <span>Vending Machine</span></h1>
+<p>A recycling station for Indian public spaces. Two openings guide people at the front, while six removable bins keep materials separate for collection.</p>
+<div class="actions"><a class="cta" href="#inside">Explore the machine <span>↓</span></a><a href="#film" class="textlink">Watch the film</a></div></div>
+<figure class="plate"><button class="pic"><img src="assets/machine.webp" alt="Dimensioned green and steel RVM with two openings, keypad and front collection doors"></button><figcaption class="figid">Fig. 01 &nbsp; / &nbsp; Proposed form · 3/4 view</figcaption></figure></section>
+<div class="strip dark"><div><small>W × D × H · cm</small><b>140 × 95 × 155</b></div><div><small>Containers · mm</small><b>260 × 180</b></div><div><small>Dry waste · mm</small><b>420 × 220</b></div><div><small>Storage</small><b>6 compartments</b></div></div>
+<section id="field"><div class="split"><div><span class="tag">01 / Sector 17 · Chandigarh</span><h2>What happens when the intake is full?</h2></div>
+<div>At the shopping plaza, bottles crowded the intake and the keypad appeared unresponsive. A person approaching with an empty bottle had little indication of what to do next.<p>The visit raised two design questions. How could the machine make acceptance clearer? How would an operator know when it needed attention?</p></div></div>
+<div class="three photos space">
+<figure><button class="pic"><img loading="lazy" src="assets/intake.webp" alt="Sector 17 machine with bottles visible in the circular intake and a number keypad"></button><figcaption><b>Intake congestion</b>Bottles were visible inside the opening. The observation prompted a blockage alert in the proposed design.</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/lower.webp" alt="Lower window and material instructions on the existing red machine"></button><figcaption><b>What goes where?</b>The existing signage accepted plastic bottles and excluded glass. A second opening could give other dry items a clear destination.</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/ground.webp" alt="Discarded plastic bottle on the paving beside the machine"></button><figcaption><b>Beside the machine</b>A bottle lay on the paving. The visit could not establish why someone had left it there.</figcaption></figure>
+</div><details><summary>What people said about the existing service</summary>
+<p><b>Users</b> described entering a number, waiting for an SMS and opening another app to redeem a small reward. <b>Shopkeepers</b> reported long gaps between maintenance visits.</p><p>In separate conversations, <b>waste collectors</b> expressed interest in immediate payment without a smartphone. The points-only proposal leaves that preference unresolved.</p><p>These exploratory findings come from one site visit, photographs and informal conversations. They do not establish how often machines fail across the city.</p></details></section>
+<section id="form" class="pale"><div class="split"><div><span class="tag">02 / Form development</span><h2>Two openings within reach</h2></div><div>The cabinet had to fit a user interface, sorting mechanisms and storage. Moving the openings lower brought them closer to a seated user’s reach, while keeping the front clear for collection.</div></div>
+<div class="three models space">
+<figure><button class="pic"><img loading="lazy" src="assets/mass.webp" alt="Early cabinet volume sketch"></button><figcaption><b>01 &nbsp; Establish the volume</b>Test a compact upright cabinet with separate intake and storage zones.</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/front.webp" alt="Front elevation study showing a lowered interaction area"></button><figcaption><b>02 &nbsp; Lower the controls</b>Place instructions, inputs and controls together on the front face.</figcaption></figure>
+<figure><button class="pic"><img loading="lazy" src="assets/storage.webp" alt="Six compartment planning sketch"></button><figcaption><b>03 &nbsp; Plan for removal</b>Give each material its own bin and provide a path to slide it out.</figcaption></figure>
+</div>
+<div class="buttons"><button data-drawing="sketch">Concept sketches +</button><button data-drawing="access">Reach study +</button><button data-drawing="plan">Dimensioned views +</button></div>
+<p class="small">The final drawing proposes a side approach with front interaction. The 820 mm input height and 950 mm screen centre are design targets. Reach and manoeuvring space still need testing with wheelchair users and children.</p></section>
+<section class="dark" id="inside"><div class="split routing"><div><span class="tag">03 / Interactive cutaway</span><h2>Follow a material</h2><p>Choose an item to trace its route from the opening to its proposed storage bin.</p>
+<div class="buttons" id="items" aria-label="Material route"></div><div id="response" aria-live="polite"><small></small><h3></h3><p></p></div></div>
+<figure><div class="mechanism"><button class="pic"><img src="assets/inside.webp" alt="Cutaway of the container sorter, compactors, conveyor, camera, rotary diverter and six bins"></button><span id="locator"></span><svg aria-hidden="true" viewBox="0 0 777 507" style="position:absolute;pointer-events:none;inset:0;width:100%;fill:none;stroke-linejoin:round;stroke-linecap:round"><path id="edge" stroke="#123c30" stroke-width="10"/><path id="trace" stroke="#eaff77" stroke-width="5" stroke-dasharray="9 11"/></svg></div>
+<figcaption class="route-note">The dotted line shows the intended destination. Some arrows in the original drawing stop at the wrong bin. Mechanical routing still needs CAD validation.</figcaption></figure></div><p class="route-note">The drawings and film show earlier payment hardware. The revised proposal uses points only for eligible PET bottles and cans. General dry waste earns no points.</p></section>
+<section id="service"><div class="split"><div><span class="tag">04 / Maintenance and recovery</span><h2>Who knows when a bin fills up?</h2></div><div>The proposed controller tracks each bin separately. It also monitors the intakes, camera, optical sensors, conveyor, diverter and compactors for faults.</div></div>
+<div class="service space"><article><small>01 / Detect</small><h3>Trigger an alert</h3><p>A bin reaches its threshold, an intake blocks or an electrical or mechanical fault occurs.</p></article>
+<article><small>02 / Notify</small><h3>Reach the operator</h3><p>The system automatically sends the assigned operator the location and issue.</p></article>
+<article><small>03 / Assign</small><h3>Confirm the task</h3><p>The operator acknowledges the alert and assigns collection or repair to the site team or authorised partner.</p></article>
+<article><small>04 / Collect</small><h3>Keep streams separate</h3><p>For collection, staff unlock the front doors, slide out the relevant bin and send its contents to the appropriate recovery partner.</p></article></div></section>
+<section id="film" class="film dark"><div class="split watch"><div><span class="tag">05 / Animated podcast · 05:04</span><h2>Beyond the Bottle</h2><p>What if recycling worked better? Follow a visitor, a designer and an operator from a blocked intake in a shopping plaza to a redesigned machine.</p></div>
+<figure><div style="position:relative"><video playsinline preload="none" poster="assets/film.webp" aria-label="Beyond the Bottle, animated capstone film"></video><button id="start-film" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 20px;color:#133628;background:#fffbe9;border-radius:28px;white-space:nowrap">▶ Play film · 05:04</button></div>
+<div class="chapters"><button data-time="0"><span>00:00</span>The plaza</button><button data-time="70"><span>01:10</span>Design research</button><button data-time="187"><span>03:07</span>Product reveal</button><button data-time="229"><span>03:49</span>Inside the machine</button></div></figure></div></section>
+<footer><div class="split"><div><span class="tag">06 / Concept evaluation</span><h2>What would I test first?</h2></div><div>I’d build a full-size mock-up and ask people to return a bottle and dispose of a wrapper without instructions from a facilitator. Then I’d ask an operator to remove a full bin.<p>Those tasks would expose reach, signage and clearance problems before committing to the mechanisms. A working prototype would still need sorting trials, a cost estimate and a test of the alert system.</p></div></div>
+<details><summary>Research and design references</summary><p>Field photographs and informal conversations from the capstone study. The equipment comparison covered TOMRA M1, TOMRA T70 TriSort and Recyclever, focusing on recognition, compaction and storage.</p><p>Further reading from the research deck includes <a class="textlink" href="https://doi.org/10.1080/03067319.2019.1686496">Padgelwar, Nandan &amp; Mishra (2021)</a> and <a class="textlink" href="https://doi.org/10.1080/03067319.2021.1917560">Rafey &amp; Siddiqui (2023)</a> on plastic waste management in India.</p></details>
+<div class="row"><a href="../#work">← Back to the garden</a><a href="../?project=stro">Next · STRŌ →</a></div></footer></main>
+<dialog aria-label="Enlarged drawing or photograph"><aside class="bar"><button id="zoom">Zoom in +</button><button id="close">Close ×</button></aside><div><img id="detail" alt=""></div></dialog>
+<script>
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const routes=[
+['PET bottle','Recognise and compact','Optical sensors check the container. A gate sends accepted PET to the bottle compactor and the first bin. The interface confirms reward points.',[70,302,168,78],'M165 72V122H117V168H114V235H155V326'],
+['Can','Crush the can','The gate directs an accepted aluminium can to a separate crusher. The crushed can goes into the metal bin and qualifies for points.',[243,302,173,78],'M165 72V120H206V262H221V292L303 330'],
+['Glass','Keep glass intact','The concept includes a controlled drop into a lined bin for accepted glass. Glass bypasses the compactors and earns no points.',[428,302,278,78],'M165 72V119H227L267 168H300V223L331 277L503 328'],
+['Wrapper','Identify flexible plastic','A short conveyor moves the item beneath a camera. If the system identifies accepted plastic packaging, a rotary diverter directs it to the packaging bin.',[59,381,177,103],'M470 68V172H668L613 230H180V395'],
+['Cardboard','Separate paper fibres','The camera checks the item. The diverter directs recognised paper and cardboard to their own bin for separate collection.',[241,381,174,88],'M470 68V172H668L609 245H355V400'],
+['Unknown item','Hold for review','An uncertain dry item goes into a separate bin for manual assessment. This keeps it out of the confirmed recycling streams.',[427,381,278,88],'M470 68V172H668L613 259H562V399']];
+const loc=q('#locator');
+function choose(n){
+let [label,title,body,[x,y,w,h],route]=routes[n];
+all('#items button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i));
+q('#response small').textContent=(n<3?'01 / Containers':'02 / General dry waste')+' · Bin 0'+(n+1);
+q('#response h3').textContent=title;q('#response p').textContent=body;
+Object.assign(loc.style,{left:x/7.77+'%',top:y/5.07+'%',width:w/7.77+'%',height:h/5.07+'%'});
+q('#trace').setAttribute('d',route);q('#edge').setAttribute('d',route)}
+routes.forEach(([label],i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>choose(i);q('#items').append(b)});choose(0);
+const film=q('video'),startFilm=q('#start-film');
+let filmPromise,requestID=0;
+async function playFrom(time){
+ const id=++requestID;
+ try{
+  if(!film.src){
+   startFilm.textContent='Loading film…';
+   if(!filmPromise)filmPromise=Promise.all(Array.from({length:6},async(_,i)=>{
+    const r=await fetch('assets/film-part-0'+i);
+    if(!r.ok)throw Error('Film unavailable');
+    return r.arrayBuffer()
+   }));
+   const parts=await filmPromise;
+   if(id!==requestID)return;
+   film.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+   filmPromise=null;film.controls=true;startFilm.hidden=true;
+  }
+  film.currentTime=time;film.play().catch(()=>film.focus())
+ }catch{filmPromise=null;startFilm.textContent='Retry loading the film'}
+}
+startFilm.onclick=()=>playFrom(0);
+all('[data-time]').forEach(b=>b.onclick=()=>playFrom(Number(b.dataset.time)));
+window.addEventListener('pagehide',()=>{requestID++;film.pause()});
+const modal=q('dialog'),detail=q('#detail');
+const art={access:'assets/access.webp',sketch:'assets/sketch.webp',plan:'assets/plan.webp'};
+function show(src,alt){detail.src=src;detail.alt=alt;detail.className='';q('#zoom').textContent='Zoom in +';modal.showModal();detail.parentNode.scrollTo(0,0)}
+all('.pic').forEach(b=>b.onclick=()=>show(b.firstChild.src,b.firstChild.alt));
+all('[data-drawing]').forEach(b=>b.onclick=()=>show(art[b.dataset.drawing],b.textContent));
+q('#close').onclick=()=>modal.close();
+q('#zoom').onclick=detail.onclick=()=>{let big=detail.classList.toggle('big');q('#zoom').textContent=big?'Zoom out −':'Zoom in +';detail.parentNode.scrollTo(0,0)};
+const links=[...all('nav a')];function highlight(){const link=links.filter(a=>q(a.hash).getBoundingClientRect().top<innerHeight*.36).pop();links.forEach(a=>a.classList.toggle('current',a===link))}
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script><script>const heading=document.querySelector('h1');if(heading&&!location.hash){heading.tabIndex=-1;heading.focus({preventScroll:true})}window.addEventListener('pagehide',()=>document.querySelector('video')?.pause())</script></body></html>
