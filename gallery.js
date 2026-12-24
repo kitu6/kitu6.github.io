@@ -1,4 +1,4 @@
-export function init(root){if(!root||root.querySelector('.door'))return;const scene=document.querySelector('.scene');
+export function init(root){if(!root||root.querySelector('.door'))return;import('/lantern.js');const scene=document.querySelector('.scene');
 const doors=[
  ['RVM',205,448,'#74ffe0','rvm'],
  ['STRŌ',626,874,'#ffe499','stro'],

@@ -161,3 +161,17 @@ html,body{overflow-x:clip}
 #work .view{max-width:100%;touch-action:pan-x pan-y}
 .garden-hero .hero-subject{color:#fff1e7}
 @media(max-width:767px){.garden-hero .hero-subject{font-size:clamp(22px,6.8vw,33px)}.garden-hero .hero-subject-line{margin-top:1rem}.garden-hero .mt-9{margin-top:1.3rem}}
+
+.lantern{--aura:#ffae4190;position:absolute;z-index:3;top:0;right:13%;width:clamp(102px,10vw,162px);color:#ffedc7;cursor:pointer;display:grid;justify-items:center;background:none;border:0;padding:0;isolation:isolate;touch-action:manipulation}
+.lantern canvas{width:100%;height:auto;filter:drop-shadow(0 5px 5px #24112588)}
+.lantern:before{content:"";position:absolute;inset:32% -16% 13%;background:radial-gradient(ellipse,var(--aura),transparent 68%);z-index:-1;pointer-events:none}
+.lantern span{background:#27132dde;border:1px solid #ffe4ad77;padding:.28rem .72rem;border-radius:20px;letter-spacing:.06em;font:500 12px/1.45 system-ui}
+.lantern:hover span,.lantern:focus-visible span{background:#ffedd3;color:#311628}
+.lantern.flat{top:70px;min-height:44px}.lantern.flat canvas{display:none}
+.moonlight .lantern{--aura:#97d7ffd9}
+.garden-tree{transition:filter 1.1s}
+.moonlight .garden-tree{filter:hue-rotate(-54deg) saturate(.72) brightness(.83)}
+.moonlight .garden-world:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#21103924,#255ab642);pointer-events:none}
+@media(min-width:1000px){.portal-gallery .view{overflow:clip}.portal-gallery .scene{transition:transform .45s ease-out}}
+@media(max-width:767px){.lantern{width:clamp(64px,18vw,92px);right:6%}.lantern span{font-size:10px;padding:.16rem .4rem}.garden-hero>.container-site:first-child{max-width:74%;margin-left:0}.garden-hero .label-mono{letter-spacing:.075em}}
+@media(prefers-reduced-motion:reduce){.garden-tree,.portal-gallery .scene{transition:none}}
